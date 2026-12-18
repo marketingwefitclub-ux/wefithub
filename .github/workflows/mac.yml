@@ -1,0 +1,39 @@
+name: Compiler la version Mac
+
+on:
+  push:
+    paths:
+      - 'mac/**'
+      - 'app/svg/**'
+      - 'app/apercus/**'
+      - '.github/workflows/mac.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Compiler l'application et le .dmg
+        run: bash mac/compiler.sh
+
+      - name: Mettre le .dmg a disposition
+        uses: actions/upload-artifact@v6
+        with:
+          name: WefitHub-Mac
+          path: dist/WefitHub-Mac.dmg
+          if-no-files-found: error
+
+      - name: Tester les copies
+        run: python3 mac/tester.py
+
+      - name: Garder la capture d'ecran du test
+        uses: actions/upload-artifact@v6
+        with:
+          name: capture-du-test-mac
+          path: dist/capture-mac.png
