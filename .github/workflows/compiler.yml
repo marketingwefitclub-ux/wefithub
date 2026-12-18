@@ -30,8 +30,8 @@ jobs:
       - name: Mettre l'installateur a disposition
         uses: actions/upload-artifact@v6
         with:
-          name: Installer-Couleurs-Wefit
-          path: dist/Installer-Couleurs-Wefit.exe
+          name: Installer-WefitHub
+          path: dist/Installer-WefitHub.exe
           if-no-files-found: error
 
       - name: Tester l'installation et les copies
