@@ -7,8 +7,8 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Windows.Forms;
 
-[assembly: AssemblyTitle("Couleurs Wefit")]
-[assembly: AssemblyProduct("Couleurs Wefit")]
+[assembly: AssemblyTitle("WefitHub")]
+[assembly: AssemblyProduct("WefitHub")]
 [assembly: AssemblyCompany("Wefit.club")]
 [assembly: AssemblyVersion("1.0.0.0")]
 
@@ -60,7 +60,7 @@ class Palette : Form {
   Palette() {
     using (var g = Graphics.FromHwnd(IntPtr.Zero)) u = g.DpiX / 96f;
     AutoScaleMode = AutoScaleMode.None;
-    Text = "Couleurs Wefit";
+    Text = "WefitHub";
     Icon = new Icon(Ressource("icone"), SystemInformation.IconSize);
     ClientSize = new Size(Px(620), Px(430));
     MinimumSize = new Size(Px(460), Px(430));

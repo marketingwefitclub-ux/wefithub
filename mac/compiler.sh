@@ -3,14 +3,14 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-APP="dist/mac/Couleurs Wefit.app"
+APP="dist/mac/WefitHub.app"
 rm -rf dist/mac dist/temp
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" dist/temp/icone.iconset
 
 for puce in arm64 x86_64; do
   swiftc -O -swift-version 5 -target "$puce-apple-macos11.0" mac/main.swift -o "dist/temp/app-$puce"
 done
-lipo -create dist/temp/app-arm64 dist/temp/app-x86_64 -output "$APP/Contents/MacOS/CouleursWefit"
+lipo -create dist/temp/app-arm64 dist/temp/app-x86_64 -output "$APP/Contents/MacOS/WefitHub"
 
 for n in logo formes sourire; do
   cp "app/svg/$n.svg" "app/apercus/$n.png" "$APP/Contents/Resources/"
@@ -27,10 +27,10 @@ cat > "$APP/Contents/Info.plist" <<'FIN'
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>CFBundleName</key><string>Couleurs Wefit</string>
-  <key>CFBundleDisplayName</key><string>Couleurs Wefit</string>
+  <key>CFBundleName</key><string>WefitHub</string>
+  <key>CFBundleDisplayName</key><string>WefitHub</string>
   <key>CFBundleIdentifier</key><string>club.wefit.couleurs</string>
-  <key>CFBundleExecutable</key><string>CouleursWefit</string>
+  <key>CFBundleExecutable</key><string>WefitHub</string>
   <key>CFBundleIconFile</key><string>icone</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleDevelopmentRegion</key><string>fr</string>
@@ -51,7 +51,7 @@ codesign --verify --strict "$APP"
 # Le .dmg montre l'app a cote du dossier Applications.
 ln -s /Applications dist/mac/Applications
 for essai in 1 2 3; do
-  if hdiutil create -volname "Couleurs Wefit" -srcfolder dist/mac -format UDZO -ov dist/WefitHub-Mac.dmg; then break; fi
+  if hdiutil create -volname "WefitHub" -srcfolder dist/mac -format UDZO -ov dist/WefitHub-Mac.dmg; then break; fi
   if [ "$essai" = 3 ]; then exit 1; fi
   sleep 5
 done

@@ -34,11 +34,11 @@ public static class Boutons {
 function Read-Svg($n) { $s = [IO.File]::ReadAllText("$r\app\svg\$n.svg"); $s.Substring($s.IndexOf('<svg')).Trim() }
 
 try {
-  $p = Start-Process "$r\dist\Installer-Couleurs-Wefit.exe" -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -PassThru
+  $p = Start-Process "$r\dist\Installer-WefitHub.exe" -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -PassThru
   if (-not $p.WaitForExit(60000)) { throw 'Installation trop longue.' }
   if ($p.ExitCode -ne 0) { throw "Installation : code $($p.ExitCode)" }
-  $exe = "$env:LOCALAPPDATA\Programs\Couleurs Wefit\Couleurs Wefit.exe"
-  foreach ($f in $exe, "$([Environment]::GetFolderPath('Desktop'))\Couleurs Wefit.lnk", "$([Environment]::GetFolderPath('Programs'))\Couleurs Wefit.lnk") {
+  $exe = "$env:LOCALAPPDATA\Programs\WefitHub\WefitHub.exe"
+  foreach ($f in $exe, "$([Environment]::GetFolderPath('Desktop'))\WefitHub.lnk", "$([Environment]::GetFolderPath('Programs'))\WefitHub.lnk") {
     if (-not (Test-Path $f)) { throw "Absent : $f" }
   }
   Write-Host 'Installation et raccourcis : OK'

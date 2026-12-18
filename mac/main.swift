@@ -181,7 +181,7 @@ final class Delegue: NSObject, NSApplicationDelegate {
         creerMenu()
         fenetre = NSWindow(contentRect: palette.frame, styleMask: [.titled, .closable, .miniaturizable, .resizable],
                            backing: .buffered, defer: false)
-        fenetre.title = "Couleurs Wefit"
+        fenetre.title = "WefitHub"
         fenetre.isReleasedWhenClosed = false
         fenetre.contentMinSize = NSSize(width: 560, height: 400)
         fenetre.contentView = palette
@@ -195,9 +195,9 @@ final class Delegue: NSObject, NSApplicationDelegate {
     private func creerMenu() {
         let principal = NSMenu()
         let app = NSMenu()
-        app.addItem(withTitle: "Masquer Couleurs Wefit", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
+        app.addItem(withTitle: "Masquer WefitHub", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
         app.addItem(.separator())
-        app.addItem(withTitle: "Quitter Couleurs Wefit", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        app.addItem(withTitle: "Quitter WefitHub", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         let fenetres = NSMenu(title: "Fenêtre")
         fenetres.addItem(withTitle: "Fermer", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
         fenetres.addItem(withTitle: "Placer dans le Dock", action: #selector(NSWindow.performMiniaturize(_:)), keyEquivalent: "m")

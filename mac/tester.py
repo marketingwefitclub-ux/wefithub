@@ -5,7 +5,7 @@ import sys
 
 DMG = "dist/WefitHub-Mac.dmg"
 VOLUME = "/tmp/essai-couleurs-wefit"
-EXE = VOLUME + "/Couleurs Wefit.app/Contents/MacOS/CouleursWefit"
+EXE = VOLUME + "/WefitHub.app/Contents/MacOS/WefitHub"
 ENV = dict(os.environ, LC_ALL="en_US.UTF-8")
 
 
