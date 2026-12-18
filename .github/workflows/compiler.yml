@@ -28,7 +28,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Inno Setup a echoue.' }
 
       - name: Mettre l'installateur a disposition
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: Installer-Couleurs-Wefit
           path: dist/Installer-Couleurs-Wefit.exe
@@ -38,7 +38,7 @@ jobs:
         run: .\tester.ps1
 
       - name: Garder la capture d'ecran du test
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: capture-du-test
           path: dist/capture.png
