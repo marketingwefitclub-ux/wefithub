@@ -1,0 +1,44 @@
+name: Compiler l'installateur
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compiler:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Compiler l'application
+        run: .\compiler.ps1
+
+      - name: Fabriquer l'installateur
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
+          & $iscc installeur.iss
+          if ($LASTEXITCODE -ne 0) { throw 'Inno Setup a echoue.' }
+
+      - name: Mettre l'installateur a disposition
+        uses: actions/upload-artifact@v5
+        with:
+          name: Installer-Couleurs-Wefit
+          path: dist/Installer-Couleurs-Wefit.exe
+          if-no-files-found: error
+
+      - name: Tester l'installation et les copies
+        run: .\tester.ps1
+
+      - name: Garder la capture d'ecran du test
+        uses: actions/upload-artifact@v5
+        with:
+          name: capture-du-test
+          path: dist/capture.png
